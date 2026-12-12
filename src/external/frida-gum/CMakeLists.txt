@@ -1,9 +1,5 @@
 cmake_minimum_required(VERSION 3.22.1)
 
-if (ANDROID_ABI STREQUAL "riscv64" OR ANDROID_ABI STREQUAL "mips" OR ANDROID_ABI STREQUAL "mips64")
-    return()
-endif ()
-
 set(FRIDA_GUM_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src")
 set(FRIDA_GUM_BUILD_DIR "${CMAKE_CURRENT_BINARY_DIR}/frida-gum-${ANDROID_ABI}")
 set(FRIDA_GUM_DEPS_DIR "${CMAKE_BINARY_DIR}/frida-gum-deps"
@@ -66,8 +62,8 @@ if (FRIDA_GUM_CFLAGS)
 endif ()
 
 set(FRIDA_GUM_JOBS_ARG)
-if (ZNN_CARGO_JOBS)
-    set(FRIDA_GUM_JOBS_ARG "--jobs=${ZNN_CARGO_JOBS}")
+if (FRIDA_GUM_JOBS)
+    set(FRIDA_GUM_JOBS_ARG "--jobs=${FRIDA_GUM_JOBS}")
 endif ()
 
 if (NOT CMAKE_STRIP)
