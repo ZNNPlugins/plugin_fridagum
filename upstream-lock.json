@@ -1,0 +1,7 @@
+[
+  {
+    "path": "src/external/frida-gum/src",
+    "url": "https://github.com/frida/frida-gum.git",
+    "commit": "ae59e465396f62c2709b89b80bd0f030efdd980f"
+  }
+]
